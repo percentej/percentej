@@ -1,0 +1,22 @@
+name: Redraw the sign
+on:
+  schedule:
+    - cron: "17 1 * * *" # 06:47 in India
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/build.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TZ: Asia/Kolkata
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Redraw the sign"
+          git push

@@ -1,0 +1,4 @@
+glyphs.json holds letter outlines taken from two typefaces under the SIL Open Font License 1.1 (https://openfontlicense.org):
+
+- Gabarito, copyright The Gabarito Project Authors
+- Kalam, copyright Indian Type Foundry
